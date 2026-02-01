@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>OTM msleep</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- TELA 1 – GARANTIR ACESSO -->
+<div class="card" id="t0">
+  <h1>OTM msleep</h1>
+  <p class="sub">Otimização & Auxílio</p>
+  <p class="info">Entre em contato para garantir sua key.</p>
+
+  <div class="contacts">
+    <a href="https://wa.me/5585989366741" target="_blank">WhatsApp</a>
+    <a href="https://www.tiktok.com/@msleep94" target="_blank">TikTok</a>
+    <a href="https://instagram.com/marcosxvz11" target="_blank">Instagram</a>
+    <span>Email: matxvz11@gmail.com</span>
+  </div>
+
+  <button onclick="go('t1')">Já tenho acesso</button>
+</div>
+
+<!-- TELA 2 – VALIDAÇÃO -->
+<div class="card hidden" id="t1">
+  <h2>Validação</h2>
+  <input id="val" placeholder="Digite a validação">
+  <button onclick="validar()">Validar</button>
+  <p id="e1" class="err"></p>
+</div>
+
+<!-- TELA 3 – KEY -->
+<div class="card hidden" id="t2">
+  <h2>Key de Acesso</h2>
+  <input id="key" placeholder="Digite sua key">
+  <button onclick="logar()">Entrar</button>
+  <p id="e2" class="err"></p>
+</div>
+
+<!-- TELA 4 – APP -->
+<div class="card hidden" id="t3">
+  <h2>AUXÍLIO & OTIMIZAÇÃO</h2>
+
+  <div class="section">
+    <h3>Mira (visual)</h3>
+    <label><input type="checkbox"> Precisão 100%</label>
+    <label><input type="checkbox"> Precisão máxima</label>
+    <label><input type="checkbox"> Mira leve</label>
+    <label><input type="checkbox"> Precisão até 360°</label>
+    <label><input type="checkbox"> Limite da mira</label>
+    <label><input type="checkbox"> Reduzir lag visual da mira</label>
+    <label><input type="checkbox"> Reduzir pinadeira visual</label>
+  </div>
+
+  <div class="section">
+    <h3>Desempenho (fora do jogo)</h3>
+    <label><input type="checkbox"> Reduzir travadeira (guiado)</label>
+    <label><input type="checkbox"> Otimizar jogos (guiado)</label>
+    <label><input type="checkbox"> Otimizar apps (guiado)</label>
+    <label><input type="checkbox"> Limpeza de RAM (manual guiada)</label>
+  </div>
+
+  <div class="section">
+    <h3>FPS / Tela (visual)</h3>
+    <select>
+      <option>FPS 60</option>
+      <option>FPS 90</option>
+      <option>FPS 120</option>
+    </select>
+    <select>
+      <option>60 Hz</option>
+      <option>90 Hz</option>
+      <option>144 Hz</option>
+      <option>240 Hz</option>
+    </select>
+  </div>
+
+  <button onclick="ativar()">Ativar otimização</button>
+  <button class="alt" onclick="abrirFF()">Abrir Free Fire</button>
+
+  <div class="barra"><div id="bar"></div></div>
+  <div id="log"></div>
+
+  <div class="footer">
+    <a href="https://wa.me/5585989366741" target="_blank">Suporte WhatsApp</a>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>*{box-sizing:border-box;font-family:Arial}
+body{
+  margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:#0b0b0b;color:#fff
+}
+.card{
+  width:340px;background:#111;border:2px solid #ff2fd0;
+  border-radius:16px;padding:18px;animation:fade .25s
+}
+.hidden{display:none}
+h1,h2,h3{text-align:center;margin:6px 0}
+.sub{text-align:center;opacity:.8}
+.info{text-align:center;font-size:13px}
+input,select{
+  width:100%;padding:10px;margin:8px 0;background:#000;color:#fff;
+  border:1px solid #ff2fd0;border-radius:8px
+}
+button{
+  width:100%;padding:12px;border:none;border-radius:10px;
+  background:#ff2fd0;color:#000;font-weight:bold;margin-top:10px
+}
+.alt{background:#333;color:#fff}
+label{display:block;margin:6px 0;font-size:14px}
+.section{margin-top:10px;border-top:1px dashed #333;padding-top:8px}
+.barra{height:10px;background:#222;border-radius:6px;margin-top:10px;overflow:hidden}
+#bar{height:100%;width:0;background:#ff2fd0;transition:.4s}
+#log{font-size:12px;color:#00ff99;margin-top:8px;min-height:60px}
+.contacts,.footer{text-align:center;margin-top:10px}
+.contacts a,.footer a{color:#ff2fd0;margin:0 6px;text-decoration:none}
+.contacts span{display:block;font-size:12px;opacity:.85}
+.err{color:#ff6b6b;text-align:center}
+@keyframes fade{from{opacity:0;transform:scale(.97)}to{opacity:1}}const VAL = "Msleepz94";
+const KEY = "Msleepz11";
+
+function go(id){
+  document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+
+function validar(){
+  const v = document.getElementById('val').value;
+  const e = document.getElementById('e1');
+  if(v === VAL){ go('t2'); }
+  else e.textContent = "Validação incorreta";
+}
+
+function logar(){
+  const k = document.getElementById('key').value;
+  const e = document.getElementById('e2');
+  if(k === KEY){ go('t3'); detectShare(); }
+  else e.textContent = "Key inválida";
+}
+
+function ativar(){
+  const bar = document.getElementById('bar');
+  const log = document.getElementById('log');
+  bar.style.width = "0%";
+  log.innerHTML = "";
+
+  const passos = [
+    "Feche apps em segundo plano",
+    "Limpe cache dos apps pesados",
+    "Ative modo desempenho do Android",
+    "Reduza animações do sistema",
+    "Evite apps flutuantes durante jogos"
+  ];
+
+  let i = 0;
+  const loop = setInterval(()=>{
+    bar.style.width = ((i+1)/passos.length*100) + "%";
+    log.innerHTML += "• " + passos[i] + "<br>";
+    i++;
+    if(i >= passos.length) clearInterval(loop);
+  }, 500);
+}
+
+function abrirFF(){
+  window.location.href =
+    "https://play.google.com/store/apps/details?id=com.dts.freefireth";
+}
+
+// Detecção simples de compartilhamento (aviso)
+function detectShare(){
+  const ref = document.referrer;
+  if(ref && !ref.includes(location.hostname)){
+    alert("Aviso: compartilhamento detectado. Use apenas seu acesso.");
+  }
+}
